@@ -1,0 +1,137 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    banner.usu.edu/application: zprod.api-student
+    banner.usu.edu/environment: zprod
+    db.usu.edu/zprod: 'true'
+  annotations:
+    banner.usu.edu/replicas.baseline: '4'
+    banner.usu.edu/replicas.registration: '8'
+  name: api-student
+  namespace: zprod
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 4
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      banner.usu.edu/application: zprod.api-student
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        banner.usu.edu/application: zprod.api-student
+        banner.usu.edu/environment: zprod
+      namespace: zprod
+    spec:
+        imagePullSecrets:
+          - name: dockerhub-usuitesutility-ro
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          seccompProfile:
+            type: RuntimeDefault
+        terminationGracePeriodSeconds: 30
+        dnsPolicy: ClusterFirst
+        volumes:
+          - name: groovy
+            configMap:
+              defaultMode: 420
+              name: groovy-configs
+          - name: banssuser-creds
+            secret:
+              defaultMode: 420
+              secretName: banssuser-creds
+          - name: banproxy-creds
+            secret:
+              defaultMode: 420
+              secretName: banproxy-creds
+          - name: properties
+            configMap:
+              defaultMode: 420
+              name: properties
+        containers:
+          - name: app
+            image: usuit/banner9-api-student:zprod
+            imagePullPolicy: Always
+            ports:
+              - containerPort: 8080
+                name: tomcat
+                protocol: TCP
+            livenessProbe:
+              httpGet:
+                path: /StudentApi/actuator/health
+                port: 8080
+                scheme: HTTP
+              failureThreshold: 6
+              successThreshold: 1
+              periodSeconds: 10
+              timeoutSeconds: 1
+            readinessProbe:
+              httpGet:
+                path: /StudentApi/actuator/health
+                port: 8080
+                scheme: HTTP
+              failureThreshold: 3
+              successThreshold: 1
+              periodSeconds: 10
+              timeoutSeconds: 1
+            startupProbe:
+              httpGet:
+                path: /StudentApi/actuator/health
+                port: 8080
+                scheme: HTTP
+              failureThreshold: 18
+              successThreshold: 1
+              periodSeconds: 10
+              timeoutSeconds: 1
+              initialDelaySeconds: 30
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+            volumeMounts:
+              - mountPath: /run/app-config/groovy
+                name: groovy
+                readOnly: true
+              - mountPath: /run/passwords/db-banssuser
+                name: banssuser-creds
+                readOnly: true
+              - mountPath: /run/passwords/db-banproxy
+                name: banproxy-creds
+                readOnly: true
+              - mountPath: /run/app-config/properties.d
+                name: properties
+                readOnly: true
+            resources:
+              requests:
+                memory: '4Gi'
+            securityContext:
+              allowPrivilegeEscalation: no
+              privileged: no
+              readOnlyRootFilesystem: no
+              runAsNonRoot: no
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-student
+  namespace: zprod
+  annotations:
+    traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    traefik.ingress.kubernetes.io/service.sticky.cookie.name: api-student-sticky
+    banner.usu.edu/routing.commonHost: api
+    banner.usu.edu/routing.pathPrefix: "/StudentApi"
+  labels:
+    banner.usu.edu/application: zprod.api-student
+    banner.usu.edu/environment: zprod
+spec:
+  selector:
+    banner.usu.edu/application: zprod.api-student
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080

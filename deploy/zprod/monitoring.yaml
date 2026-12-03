@@ -1,0 +1,16 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: apps
+  namespace: zprod
+spec:
+  prober:
+    url: blackbox-exporter.monitoring.svc.banner.k8s.usu.edu:19115
+    scheme: HTTP
+  module: http_2xx
+  targets:
+    ingress:
+      selector:
+        matchLabels:
+          banner.usu.edu/environment: zprod

@@ -1,0 +1,208 @@
+####           ####
+## CONFIGURATION ##
+####           ####
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    banner.usu.edu/environment: zprod
+  name: properties
+  namespace: zprod
+data:
+  10-common.properties: |
+    bannerdb.jdbc=jdbc:oracle:thin:@//db.zprod.svc.banner.k8s.usu.edu:1521/zprod
+    banner9.baseurl=https://ss.banner.usu.edu
+    remove.abandoned.on.maintenance=true
+    remove.abandoned.on.borrow=true
+    remove.abandoned.timeout=2100
+    remove.ss.abandoned.timeout=60
+    log.abandoned=true
+    bannerdb.rowPrefetch=150
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: zprod-cicd
+  namespace: zprod
+  labels:
+    banner.usu.edu/environment: zprod
+    banner.usu.edu/application: cicd
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: zprod-cicd
+  namespace: zprod
+  labels:
+    banner.usu.edu/environment: zprod
+    banner.usu.edu/application: cicd
+rules:
+  - apiGroups:
+      - apps
+    resources:
+      - deployments
+      - "deployments/scale"
+    verbs:
+      - get
+      - list
+      - update
+      - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: zprod-cicd
+  namespace: zprod
+  labels:
+    banner.usu.edu/environment: zprod
+    banner.usu.edu/application: cicd
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  name: zprod-cicd
+  kind: Role
+subjects:
+  - apiGroup: ''
+    kind: ServiceAccount
+    name: zprod-cicd
+    namespace: zprod
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: zprod-cicd
+  namespace: zprod
+  labels:
+    banner.usu.edu/environment: zprod
+    banner.usu.edu/application: cicd
+  annotations:
+    kubernetes.io/service-account.name: zprod-cicd
+type: kubernetes.io/service-account-token
+---
+####                ####
+## PERSISTENT STORAGE ##
+####                ####
+
+###       ###
+# ID Photos #
+###       ###
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: zprod-id-photos
+  labels:
+    banner.usu.edu/environment: zprod
+spec:
+  accessModes:
+    - ReadOnlyMany
+    - ReadWriteMany
+  capacity:
+    storage: 10Gi
+  nfs:
+    path: /nfs/banner/zprod/photos
+    server: 129.123.109.82
+  persistentVolumeReclaimPolicy: Retain
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: id-photos
+  namespace: zprod
+  labels:
+    banner.usu.edu/environment: zprod
+spec:
+  accessModes:
+    - ReadOnlyMany
+  resources:
+    requests:
+      storage: 10Gi
+  volumeMode: Filesystem
+  volumeName: zprod-id-photos
+---
+###           ###
+# Extensibility #
+###           ###
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: zprod-extensibility
+  labels:
+    banner.usu.edu/environment: zprod
+spec:
+  accessModes:
+    - ReadOnlyMany
+    - ReadWriteMany
+  capacity:
+    storage: 10Gi
+  nfs:
+    path: /nfs/bannerdev/zprod/extensibility
+    server: 129.123.109.82
+  persistentVolumeReclaimPolicy: Retain
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: extensibility
+  namespace: zprod
+  labels:
+    banner.usu.edu/environment: zprod
+spec:
+  accessModes:
+    - ReadOnlyMany
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+  volumeMode: Filesystem
+  volumeName: zprod-extensibility
+---
+###      ###
+# RabbitMQ #
+###      ###
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: zprod-rabbitmq
+  namespace: zprod
+  labels:
+    banner.usu.edu/environment: zprod
+    banner.usu.edu/application: zprod.ellucian-messaging-service
+spec:
+  accessModes:
+    - ReadWriteOnce
+  capacity:
+    storage: 10Gi
+  nfs:
+    path: /nfs/bannerdev/zprod/rabbit
+    server: 129.123.109.82
+  persistentVolumeReclaimPolicy: Retain
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: rabbitmq
+  namespace: zprod
+  labels:
+    banner.usu.edu/environment: zprod
+    banner.usu.edu/application: zprod.ellucian-messaging-service
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  volumeMode: Filesystem
+  volumeName: zprod-rabbitmq
+---
+####              ####
+## CLUSTER SERVICES ##
+####              ####
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  namespace: zprod
+  labels:
+    banner.usu.edu/environment: zprod
+spec:
+  type: ExternalName
+  externalName: zprod.db.usu.edu

@@ -1,0 +1,143 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    banner.usu.edu/application: zprod.api-integration
+    banner.usu.edu/environment: zprod
+    db.usu.edu/zprod: 'true'
+  annotations:
+    banner.usu.edu/replicas.baseline: '3'
+  name: api-integration
+  namespace: zprod
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 3
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      banner.usu.edu/application: zprod.api-integration
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        banner.usu.edu/application: zprod.api-integration
+        banner.usu.edu/environment: zprod
+      namespace: zprod
+    spec:
+        imagePullSecrets:
+          - name: dockerhub-usuitesutility-ro
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          seccompProfile:
+            type: RuntimeDefault
+        terminationGracePeriodSeconds: 30
+        dnsPolicy: ClusterFirst
+        volumes:
+          - name: groovy
+            configMap:
+              defaultMode: 420
+              name: groovy-configs
+          - name: banssuser-creds
+            secret:
+              defaultMode: 420
+              secretName: banssuser-creds
+          - name: banproxy-creds
+            secret:
+              defaultMode: 420
+              secretName: banproxy-creds
+          - name: properties
+            configMap:
+              defaultMode: 420
+              name: properties
+        containers:
+          - name: app
+            image: usuit/banner9-api-integration:zprod
+            imagePullPolicy: Always
+            ports:
+              - containerPort: 8080
+                name: tomcat
+                protocol: TCP
+            livenessProbe:
+              httpGet:
+                path: /IntegrationApi/actuator/health
+                port: 8080
+                scheme: HTTP
+              failureThreshold: 6
+              successThreshold: 1
+              periodSeconds: 10
+              timeoutSeconds: 1
+            readinessProbe:
+              httpGet:
+                path: /IntegrationApi/actuator/health
+                port: 8080
+                scheme: HTTP
+              failureThreshold: 3
+              successThreshold: 1
+              periodSeconds: 10
+              timeoutSeconds: 1
+            startupProbe:
+              httpGet:
+                path: /IntegrationApi/actuator/health
+                port: 8080
+                scheme: HTTP
+              failureThreshold: 18
+              successThreshold: 1
+              periodSeconds: 10
+              timeoutSeconds: 1
+              initialDelaySeconds: 30
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+            volumeMounts:
+              - mountPath: /run/app-config/groovy
+                name: groovy
+                readOnly: true
+              - mountPath: /run/passwords/db-banssuser
+                name: banssuser-creds
+                readOnly: true
+              - mountPath: /run/passwords/db-banproxy
+                name: banproxy-creds
+                readOnly: true
+              - mountPath: /run/app-config/properties.d
+                name: properties
+                readOnly: true
+            resources:
+              requests:
+                memory: '4Gi'
+            securityContext:
+              allowPrivilegeEscalation: no
+              privileged: no
+              readOnlyRootFilesystem: no
+              runAsNonRoot: no
+            env:
+              - name: BANNER_BANSSUSER_MAXWAIT
+                value: '60000'
+              - name: BANNER_BANPROXY_MAXWAIT
+                value: '60000'
+              - name: BANNER_TRANSACTIONTIMEOUT
+                value: '300'
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-integration
+  namespace: zprod
+  annotations:
+    traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    traefik.ingress.kubernetes.io/service.sticky.cookie.name: api-integration-sticky
+    banner.usu.edu/routing.commonHost: api
+    banner.usu.edu/routing.pathPrefix: "/IntegrationApi"
+  labels:
+    banner.usu.edu/application: zprod.api-integration
+    banner.usu.edu/environment: zprod
+spec:
+  selector:
+    banner.usu.edu/application: zprod.api-integration
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
