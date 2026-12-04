@@ -43,7 +43,7 @@ metadata:
     banner.usu.edu/environment: zdevl
     db.usu.edu/zdevl: 'true'
   annotations:
-    banner.usu.edu/desired-replicas: '1'
+    banner.usu.edu/replicas.baseline: '1'
 spec:
   progressDeadlineSeconds: 600
   replicas: 1

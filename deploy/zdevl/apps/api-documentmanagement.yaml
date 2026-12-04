@@ -5,7 +5,7 @@ metadata:
     banner.usu.edu/application: zdevl.api-documentmanagement
     banner.usu.edu/environment: zdevl
   annotations:
-    banner.usu.edu/desired-replicas: '1'
+    banner.usu.edu/replicas.baseline: '1'
   name: api-documentmanagement
   namespace: zdevl
 spec:

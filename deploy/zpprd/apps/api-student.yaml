@@ -5,7 +5,7 @@ metadata:
     banner.usu.edu/application: zpprd.api-student
     banner.usu.edu/environment: zpprd
   annotations:
-    banner.usu.edu/desired-replicas: '1'
+    banner.usu.edu/replicas.baseline: '1'
   name: api-student
   namespace: zpprd
 spec:

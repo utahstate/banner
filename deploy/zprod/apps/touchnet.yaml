@@ -143,7 +143,7 @@ spec:
             - name: BANNER_TOUCHNET_NAME
               value: TNCOMMERCE_TEST
             - name: BANNER_DB_HOSTNAME
-              value: db.zprod.svc.bannerdev.k8s.usu.edu
+              value: db.zprod.svc.banner.k8s.usu.edu
             - name: BANNER_DB_PORT
               value: '1521'
             - name: ORDS_DEBUG
