@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"
+	ID="banner" entityID="zprod-adminpages-sp">
+	<md:SPSSODescriptor AuthnRequestsSigned="false"
+		WantAssertionsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
+		<md:KeyDescriptor use="signing">
+			<ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+				<ds:X509Data>
+					<ds:X509Certificate>
+MIIDrzCCApegAwIBAgIEHLU0YTANBgkqhkiG9w0BAQsFADCBhzELMAkGA1UEBhMC
+VVMxCzAJBgNVBAgTAlVUMQ4wDAYDVQQHEwVMb2dhbjEeMBwGA1UEChMVVXRhaCBT
+dGF0ZSBVbml2ZXJzaXR5MR8wHQYDVQQLExZJbmZvcm1hdGlvbiBUZWNobm9sb2d5
+MRowGAYDVQQDExFzcy5iYW5uZXIudXN1LmVkdTAeFw0yMjA2MjQxMjI5MDNaFw00
+MjAzMTExMjI5MDNaMIGHMQswCQYDVQQGEwJVUzELMAkGA1UECBMCVVQxDjAMBgNV
+BAcTBUxvZ2FuMR4wHAYDVQQKExVVdGFoIFN0YXRlIFVuaXZlcnNpdHkxHzAdBgNV
+BAsTFkluZm9ybWF0aW9uIFRlY2hub2xvZ3kxGjAYBgNVBAMTEXNzLmJhbm5lci51
+c3UuZWR1MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxbRucHZmhg2I
+jiV5DalefMifHQuo6xERJPo6RuP3Sx1tcV62BJz06WgAz+t8k9qZOuoPDSc3sLnP
+HQeE+tw1/3sZEpWU2aPjbictltY0KMeA1F6bFKgNqDdOmV2zOxujUes7wN5Foc/G
+EpSK1Qz3cRGPvQgIm57OSETfxGO0HDae7tJptVJQa6alOTkZ4gHbLQXXFQ7L6IbN
+lHyCzPFnU5zMvE4GVPdJ0DRNYPuMz/qDf5WpNZ+hiVl6CsYi5u27fitlpd0aPAHb
+/2nZg3qtZz/ZdXaQmWXw5RhPacKG1L9dGYrM5yhsDIwNYRgEJCcEQZjqF9/rjs4k
+GBR5RwVb1QIDAQABoyEwHzAdBgNVHQ4EFgQUvedQZ/eoQvrtFy55DH3Nd3zrsIww
+DQYJKoZIhvcNAQELBQADggEBADE92ARRA7U11HdXuKJVQEFzT5sB32r+4EnKR1fv
+FpGvYe8qI3ZluWOMYGY6/sbFDDIk8PGxF6WPUlH2J1kgNjYbdep/vF8OwjPwa+0x
+cikWdT9jJfS9LbVl2RGNZGd5ySHuc7h2y2MF8fsWwJ7ZTcZiN1JBfMu7C1n5PukA
+JW8PNDUUmagSyn8S2mlZcIYpYSQvGxMCQTd2pmGY32TMu545muzQ7yHOMlzfHcpN
+qG2a+2udg4yU1LB7anj69mpokPj4dlebFXMmtQmtmm4lsn9BoqNgDLhLEvqS4oV4
+94SCEAQBWcAu131ltLufkXa7Hl9QOCVw6aOcuv1SdoBXwCU=
+					</ds:X509Certificate>
+				</ds:X509Data>
+			</ds:KeyInfo>
+		</md:KeyDescriptor>
+		<md:KeyDescriptor use="encryption">
+			<ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+				<ds:X509Data>
+					<ds:X509Certificate>
+MIIDrzCCApegAwIBAgIEHLU0YTANBgkqhkiG9w0BAQsFADCBhzELMAkGA1UEBhMC
+VVMxCzAJBgNVBAgTAlVUMQ4wDAYDVQQHEwVMb2dhbjEeMBwGA1UEChMVVXRhaCBT
+dGF0ZSBVbml2ZXJzaXR5MR8wHQYDVQQLExZJbmZvcm1hdGlvbiBUZWNobm9sb2d5
+MRowGAYDVQQDExFzcy5iYW5uZXIudXN1LmVkdTAeFw0yMjA2MjQxMjI5MDNaFw00
+MjAzMTExMjI5MDNaMIGHMQswCQYDVQQGEwJVUzELMAkGA1UECBMCVVQxDjAMBgNV
+BAcTBUxvZ2FuMR4wHAYDVQQKExVVdGFoIFN0YXRlIFVuaXZlcnNpdHkxHzAdBgNV
+BAsTFkluZm9ybWF0aW9uIFRlY2hub2xvZ3kxGjAYBgNVBAMTEXNzLmJhbm5lci51
+c3UuZWR1MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxbRucHZmhg2I
+jiV5DalefMifHQuo6xERJPo6RuP3Sx1tcV62BJz06WgAz+t8k9qZOuoPDSc3sLnP
+HQeE+tw1/3sZEpWU2aPjbictltY0KMeA1F6bFKgNqDdOmV2zOxujUes7wN5Foc/G
+EpSK1Qz3cRGPvQgIm57OSETfxGO0HDae7tJptVJQa6alOTkZ4gHbLQXXFQ7L6IbN
+lHyCzPFnU5zMvE4GVPdJ0DRNYPuMz/qDf5WpNZ+hiVl6CsYi5u27fitlpd0aPAHb
+/2nZg3qtZz/ZdXaQmWXw5RhPacKG1L9dGYrM5yhsDIwNYRgEJCcEQZjqF9/rjs4k
+GBR5RwVb1QIDAQABoyEwHzAdBgNVHQ4EFgQUvedQZ/eoQvrtFy55DH3Nd3zrsIww
+DQYJKoZIhvcNAQELBQADggEBADE92ARRA7U11HdXuKJVQEFzT5sB32r+4EnKR1fv
+FpGvYe8qI3ZluWOMYGY6/sbFDDIk8PGxF6WPUlH2J1kgNjYbdep/vF8OwjPwa+0x
+cikWdT9jJfS9LbVl2RGNZGd5ySHuc7h2y2MF8fsWwJ7ZTcZiN1JBfMu7C1n5PukA
+JW8PNDUUmagSyn8S2mlZcIYpYSQvGxMCQTd2pmGY32TMu545muzQ7yHOMlzfHcpN
+qG2a+2udg4yU1LB7anj69mpokPj4dlebFXMmtQmtmm4lsn9BoqNgDLhLEvqS4oV4
+94SCEAQBWcAu131ltLufkXa7Hl9QOCVw6aOcuv1SdoBXwCU=
+					</ds:X509Certificate>
+				</ds:X509Data>
+			</ds:KeyInfo>
+		</md:KeyDescriptor>
+		<md:SingleLogoutService
+			Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+			Location="https://admin.banner.usu.edu/BannerAdmin.ws/saml/SingleLogout" />
+		<md:SingleLogoutService
+			Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+			Location="https://admin.banner.usu.edu/BannerAdmin.ws/saml/SingleLogout" />
+		<md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress
+		</md:NameIDFormat>
+		<md:NameIDFormat>urn:oasis:names:tc:SAML:2.0:nameid-format:transient
+		</md:NameIDFormat>
+		<md:NameIDFormat>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent
+		</md:NameIDFormat>
+		<md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified
+		</md:NameIDFormat>
+		<md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:X509SubjectName
+		</md:NameIDFormat>
+		<md:AssertionConsumerService
+			Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://admin.banner.usu.edu/BannerAdmin.ws/saml/SSO"
+			index="0" isDefault="true" />
+		<md:AssertionConsumerService
+			Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://admin.banner.usu.edu/BannerAdmin.ws/saml/SSO"
+			index="0" isDefault="true" />
+	</md:SPSSODescriptor>
+</md:EntityDescriptor>
