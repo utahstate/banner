@@ -1,4 +1,5 @@
-FROM usuit/banner-base:9-jdk21-tomcat10
+ARG tomcat_version=10 jdk=21
+FROM usuit/banner-base:9-jdk${jdk}-tomcat${tomcat_version}
 
 ENV APP_TYPE="self-service"
 LABEL edu.usu.banner.appType="${APP_TYPE}"

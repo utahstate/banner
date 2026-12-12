@@ -6,9 +6,11 @@ metadata:
   labels:
     banner.usu.edu/application: zprod.brim
     banner.usu.edu/environment: zprod
+  annotations:
+    banner.usu.edu/replicas.baseline: '1'
 spec:
   progressDeadlineSeconds: 600
-  replicas: 1
+  replicas: 0
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -28,7 +30,7 @@ spec:
       containers:
         - env:
             - name: BANNER9_URL
-              value: https://brimdev.banner.usu.edu
+              value: https://brim.banner.usu.edu
             - name: BANNERDB_JDBC
               value: jdbc:oracle:thin:@//zprod.db.usu.edu:1521/zprod
             - name: BANPROXY_PASSWORD
@@ -36,7 +38,7 @@ spec:
             - name: BANSSUSER_PASSWORD
               value: a4fAs7_Mubd
             - name: BRIM_URL
-              value: https://brimdev.banner.usu.edu
+              value: https://brim.banner.usu.edu
             - name: RABBITMQ_EXCHANGENAME
               value: brim_queue
             - name: RABBITMQ_HOST

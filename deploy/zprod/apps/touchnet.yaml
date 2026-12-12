@@ -179,7 +179,7 @@ metadata:
 spec:
   ipAllowList:
     sourceRange:
-      - 198.187.196.0/24 # Touchnet cloud services (from firewall rules for tndev.banner)
+      - 198.187.196.0/24 # Touchnet cloud services (from firewall rules for tn.banner)
       - 129.123.42.0/24  # Admin VPN
       - 129.123.123.0/24 # Banner subnet
     rejectStatusCode: 404
@@ -191,10 +191,10 @@ metadata:
   namespace: zprod
 spec:
   secretName: touchnet-https
-  commonName: tndev.banner.usu.edu
+  commonName: tn.banner.usu.edu
   dnsNames:
-    - tndev.banner.usu.edu
-    - touchnetdev.banner.usu.edu
+    - tn.banner.usu.edu
+    - touchnet.banner.usu.edu
   issuerRef:
     name: letsencrypt
     kind: ClusterIssuer
@@ -214,11 +214,11 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
-        - touchnetdev.banner.usu.edu
-        - tndev.banner.usu.edu
+        - touchnet.banner.usu.edu
+        - tn.banner.usu.edu
       secretName: touchnet-https
   rules:
-    - host: "touchnetdev.banner.usu.edu"
+    - host: "touchnet.banner.usu.edu"
       http:
         paths:
           - pathType: Prefix
@@ -228,7 +228,7 @@ spec:
                 name: ords-touchnet
                 port:
                   number: 80
-    - host: "tndev.banner.usu.edu"
+    - host: "tn.banner.usu.edu"
       http:
         paths:
           - pathType: Prefix

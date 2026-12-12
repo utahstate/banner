@@ -12,7 +12,7 @@ metadata:
   namespace: zprod
 spec:
   progressDeadlineSeconds: 600
-  replicas: 3
+  replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:

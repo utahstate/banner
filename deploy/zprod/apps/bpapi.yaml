@@ -11,7 +11,7 @@ metadata:
     banner.usu.edu/replicas.baseline: '4'
 spec:
   progressDeadlineSeconds: 600
-  replicas: 4
+  replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:

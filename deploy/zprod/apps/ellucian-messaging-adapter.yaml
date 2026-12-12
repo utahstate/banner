@@ -10,7 +10,7 @@ metadata:
     banner.usu.edu/replicas.baseline: '1'
 spec:
   progressDeadlineSeconds: 600
-  replicas: 1
+  replicas: 0
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -120,7 +120,7 @@ spec:
                   name: ems-creds
                   key: password
             - name: STUDENTAPI_URL
-              value: https://api-zprod.banner.usu.edu/StudentApi/api
+              value: https://api.banner.usu.edu/StudentApi/api
             - name: ETHOS_TENANT_ALIAS
               value: usu525
             - name: EMA_CONFIG

@@ -155,7 +155,6 @@ metadata:
   annotations:
     traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
     traefik.ingress.kubernetes.io/service.sticky.cookie.name: event-publisher-sticky
-    traefik.ingress.kubernetes.io/service.middlewares: zprod-restrict-staffvpn@kubernetescrd
     banner.usu.edu/routing.host: "bep.banner.usu.edu"
     banner.usu.edu/routing.pathPrefix: "/BannerEventPublisher"
 spec:

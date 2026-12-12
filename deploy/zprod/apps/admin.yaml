@@ -11,7 +11,7 @@ metadata:
     banner.usu.edu/replicas.baseline: '4'
 spec:
   progressDeadlineSeconds: 600
-  replicas: 4
+  replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -134,6 +134,8 @@ spec:
               value: '10g'
             - name: THEME_URL
               value: 'https://theme.elluciancloud.com/001G000000iHmuXIAS/theme/getTheme?name=zprod&amp;template=admin-9_3_18'
+            - name: EXTERNAL_POPUP_LOGIN
+              value: 'true'
 ---
 apiVersion: v1
 kind: Service
@@ -143,7 +145,7 @@ metadata:
   annotations:
     traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
     traefik.ingress.kubernetes.io/service.sticky.cookie.name: 'admin-sticky'
-    traefik.ingress.kubernetes.io/service.middlewares: zprod-restrict-onprem@kubernetescrd
+    traefik.ingress.kubernetes.io/service.middlewares: zprod-acl-onprem@kubernetescrd
     banner.usu.edu/routing.commonHost: admin
     banner.usu.edu/routing.pathPrefix: "/BannerAdmin:/BannerAdmin.ws"
   labels:

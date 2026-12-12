@@ -11,7 +11,7 @@ metadata:
     banner.usu.edu/replicas.baseline: '2'
 spec:
   progressDeadlineSeconds: 600
-  replicas: 2
+  replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -139,7 +139,7 @@ metadata:
   annotations:
     traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
     traefik.ingress.kubernetes.io/service.sticky.cookie.name: 'access-management-sticky'
-    traefik.ingress.kubernetes.io/service.middlewares: zprod-restrict-onprem@kubernetescrd
+    traefik.ingress.kubernetes.io/service.middlewares: zprod-acl-onprem@kubernetescrd
     banner.usu.edu/routing.commonHost: admin
     banner.usu.edu/routing.pathPrefix: "/BannerAccessMgmt:/BannerAccessMgmt.ws"
   labels:

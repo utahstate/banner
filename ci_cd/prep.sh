@@ -29,6 +29,7 @@ Understood options:
   --zip-password=<PASSWORD>    Set the password used for the cleanaddress patch ZIP file. If none are specified, defaults to "transcript".
   --ssh-key=<PATH_TO_KEY>      Set the SSH key used to authenticate to the Banner build server for downloading app archives. Ignored if --use-existing-agent is specified. Defaults to ~/.ssh/id_ed25519.
   --use-existing-agent         Disable the spawning of a new SSH agent, and instead use an already-running agent. Builds will fail if no agent is available.
+  --scale-target=<TARGET>      Which scale target to use when scaling apps back up. Defaults to 'baseline'. The baseline target will be used if the app has no annotation defined for the given target.
   --help                       Display this help message and exit.
 EOF
 }
@@ -42,6 +43,7 @@ spawn_agent=1
 docker_cmd=docker
 ssh_key="${SSH_KEY:-$HOME/.ssh/id_ed25519}"
 zip_password=transcript
+scale_target=baseline
 
 date=$(date +%Y%m%d-%H%M%S)
 
@@ -107,6 +109,13 @@ while [ $# -gt 0 ]; do
 		;;
 	--use-existing-agent)
 		spawn_agent=0
+		;;
+	--scale-target=*)
+		scale_target="${1#--scale-target=}"
+		;;
+	--scale-target)
+		scale_target="$2"
+		shift
 		;;
 	--help)
 		print-usage
@@ -220,11 +229,14 @@ fi
 
 generate-reverse-image-table base_images
 inspecting="$(get-container-base ../${ctx_dir})"
+jdk="$(get-container-jdk ../${ctx_dir})"
+tomcat_ver="$(get-container-tomcat ../${ctx_dir})"
+echo "Image uses JDK ${jdk} and Tomcat ${tomcat_ver}"
 our_bases=()
 # Get all usuit/banner-base images that this app is derived from, and assemble them in reverse order
 while [[ "${inspecting}" =~ ^usuit/banner-base: ]]; do
 	our_bases=("$inspecting" "${our_bases[@]}")
-	inspecting="$(get-container-base "../${base_images[$inspecting]}")"
+	inspecting="$(get-container-base "../${base_images[$inspecting]}" "$jdk" "$tomcat_ver")"
 done
 
 # Check all the collected base images to ensure they were built recently enough.
@@ -236,7 +248,7 @@ while [ ${#our_bases[@]} -gt 0 ]; do
 		[[ ${#our_bases[@]} -gt 1 ]] && echo -n " and all derived bases"
 		echo ...
 		for image in "${our_bases[@]}"; do
-			rebuild-base "../${base_images[${image}]}" "${image}"
+			rebuild-base "../${base_images[${image}]}" "${image}" "$jdk" "$tomcat_ver"
 		done
 		break
 	fi
@@ -259,17 +271,25 @@ echo "Build complete, uploading..."
 
 docker push "${image_tag}"
 docker push "${image_tag}-${date}"
-#docker push "${image_tag}" "docker.io/usuit/banner9-${ctx_dir}:${instance,,}"
+docker push "${image_tag}" "docker.io/usuit/banner9-${ctx_dir}:${instance,,}"
+
+# only update latest versions once we've successfully pushed all images.
+mkdir -p "../${ctx_dir}/.latest-versions/"
+echo "${version}" >"../${ctx_dir}/.latest-versions/${instance,,}"
 
 echo "Push complete, updating deployments..."
 
 stage=deploy
 kubectl set image "deployment/${ctx_dir,,}" "app=${image_tag}-${date}" --context "$instance"
-target_replicas=$(kubectl get deployment "${ctx_dir,,}" -o json --context "$instance" | jq '.metadata.annotations["banner.usu.edu/desired-replicas"]' -r)
-echo -e "Scaling to ${target_replicas} replica"
+target_replicas=$(kubectl get deployment "${ctx_dir,,}" -o jsonpath="{['metadata']['annotations']['banner\.usu\.edu/replicas\.${scale_target}']}" --context "$instance")
+if [[ "${target_replicas+x}" != x ]]; then
+	target_replicas=$(kubectl get deployment "${ctx_dir,,}" -o jsonpath="{['metadata']['annotations']['banner\.usu\.edu/replicas\.baseline']}" --context "$instance")
+	if [[ "${target_replicas+x}" != x ]]; then
+		echo "Error: no scale target defined! Cannot scale app."
+		exit 1
+	fi
+fi
+echo -n "Scaling to ${target_replicas} replica"
 [ ${target_replicas} -ne 1 ] && echo -e "s"
 echo ...
 kubectl scale deployment "${ctx_dir,,}" --replicas="${target_replicas}" --context "$instance"
-
-mkdir -p "../${ctx_dir}/.latest-versions/"
-echo "${version}" >"../${ctx_dir}/.latest-versions/${instance,,}"

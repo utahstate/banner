@@ -1,11 +1,11 @@
-FROM banner-base:build-jdk21-latest AS build
+FROM usuit/banner-base:build-jdk21-latest AS build
 ARG VERSION
 
 ADD https://download.oracle.com/otn_software/java/ords/ords-${VERSION}.zip /opt/build/ords.zip
 
 RUN unzip ords.zip -d ./ords
 
-FROM banner-base:9-jdk21-tomcat9 AS final
+FROM usuit/banner-base:9-jdk21-tomcat9 AS final
 
 ARG VERSION
 

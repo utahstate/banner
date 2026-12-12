@@ -134,7 +134,7 @@ spec:
   capacity:
     storage: 10Gi
   nfs:
-    path: /nfs/bannerdev/zprod/extensibility
+    path: /nfs/banner/zprod/extensibility
     server: 129.123.109.82
   persistentVolumeReclaimPolicy: Retain
 ---
@@ -172,7 +172,7 @@ spec:
   capacity:
     storage: 10Gi
   nfs:
-    path: /nfs/bannerdev/zprod/rabbit
+    path: /nfs/banner/zprod/rabbit
     server: 129.123.109.82
   persistentVolumeReclaimPolicy: Retain
 ---
