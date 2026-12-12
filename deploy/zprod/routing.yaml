@@ -197,6 +197,8 @@ metadata:
   name: api-https
   namespace: zprod
 spec:
+  ingressClassName: traefik
+spec:
   secretName: api-https
   commonName: api.banner.usu.edu
   dnsNames:
@@ -259,8 +261,8 @@ metadata:
   name: self-service
   namespace: zprod
   annotations:
-    traefik.ingress.kuberentes.io/router.middlewares: >-
-      zprod-hardening@kubernetescrd,zprod-acl-onprem@kubernetescrd,zprod-maintenance-redirect@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: >-
+      zprod-hardening@kubernetescrd,zprod-maintenance-redirect@kubernetescrd
 spec:
   ingressClassName: traefik
   tls:
@@ -446,23 +448,6 @@ spec:
             backend:
               service:
                 name: access-management
-                port:
-                  number: 80
-          - pathType: Prefix
-            path: "/"
-            backend:
-              service:
-                name: static
-                port:
-                  number: 80
-    - host: "brim.banner.usu.edu"
-      http:
-        paths:
-          - pathType: Prefix
-            path: "/brim"
-            backend:
-              service:
-                name: brim
                 port:
                   number: 80
           - pathType: Prefix

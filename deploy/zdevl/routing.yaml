@@ -259,7 +259,7 @@ metadata:
   name: self-service
   namespace: zdevl
   annotations:
-    traefik.ingress.kuberentes.io/router.middlewares: >-
+    traefik.ingress.kubernetes.io/router.middlewares: >-
       zdevl-hardening@kubernetescrd,zdevl-acl-onprem@kubernetescrd,zdevl-maintenance-redirect@kubernetescrd
 spec:
   ingressClassName: traefik

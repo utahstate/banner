@@ -230,7 +230,7 @@ metadata:
   name: self-service
   namespace: zpprd
   annotations:
-    traefik.ingress.kuberentes.io/router.middlewares: >-
+    traefik.ingress.kubernetes.io/router.middlewares: >-
       zpprd-hardening@kubernetescrd,zpprd-acl-onprem@kubernetescrd,zpprd-maintenance-redirect@kubernetescrd
 spec:
   ingressClassName: traefik
